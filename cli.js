@@ -15,6 +15,10 @@ if (typeof program.street === 'undefined' || typeof program.bn  === 'undefined' 
 }
 
 getData(program.street, program.bn, program.year, program.plz, program.hz, (err, data) => {
-    if (err) return console.error(err)
+    if (err) {
+      console.error(err.message || err)
+      process.exitCode = 1
+      return
+    }
     console.log(data)
 })
