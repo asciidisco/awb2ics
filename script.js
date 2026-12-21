@@ -18,7 +18,7 @@ document.getElementById('exec').addEventListener('click', (event) => {
     let year = document.getElementById('year').value.trim()
     let plz = document.getElementById('plz').value.trim()
     getData(street_name, building_number, year, plz, building_number_addition, (err, data) => {
-        if (err) return document.getElementById('result').value = err
+        if (err) return alert(err.message || String(err))
         document.getElementById('result').value = data
         document.getElementById('result').style.visibility = 'visible'
         document.getElementById('download').style.visibility = 'visible'
